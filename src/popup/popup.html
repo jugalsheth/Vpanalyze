@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P-Ratio Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup/popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header with P-Ratio explainer -->
+    <header class="popup-header">
+      <div class="popup-header-inner">
+        <h1 class="popup-title">P-Ratio</h1>
+        <p class="popup-subtitle">Vegetarian Protein Analyzer</p>
+        <button type="button" class="popup-what-is" id="what-is-pratio" aria-expanded="false">
+          <span class="popup-what-is-icon">?</span>
+          <span>What is P-Ratio?</span>
+        </button>
+      </div>
+      <div class="popup-explainer" id="pratio-explainer" hidden>
+        <p class="popup-explainer-summary"><strong>P-Ratio</strong> is your protein efficiency score: how much protein you get per 100 calories, shown as a % of a 20g-per-100-kcal benchmark.</p>
+        <p class="popup-explainer-detail">Higher % = more protein per calorie. Great for staying full and hitting goals without overeating—especially useful for vegetarian protein.</p>
+        <button type="button" class="popup-explainer-close" id="explainer-close">Got it</button>
+      </div>
+    </header>
+
+    <!-- Stats Section -->
+    <section class="popup-section" id="stats-section">
+      <h2 class="section-title">Today's Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="avg-ratio">--</div>
+          <div class="stat-label">Avg P-Ratio</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="total-scans">0</div>
+          <div class="stat-label">Items Scanned</div>
+        </div>
+        <div class="stat-card stat-card-wide">
+          <div class="stat-value" id="protein-today">0</div>
+          <div class="stat-label">Protein today (g)</div>
+          <div class="stat-goal-progress" id="protein-goal-progress"></div>
+        </div>
+      </div>
+      <div class="best-worst" id="best-worst-container"></div>
+      <div class="streak-line" id="streak-line"></div>
+    </section>
+
+    <!-- Recent Scans -->
+    <section class="popup-section">
+      <div class="section-header">
+        <h2 class="section-title">Recent Scans</h2>
+        <div class="section-controls">
+          <select id="history-sort" class="history-sort" title="Sort recent scans" aria-label="Sort recent scans by">
+            <option value="newest">Newest</option>
+            <option value="pRatio">Best P-Ratio</option>
+            <option value="protein">Most protein</option>
+          </select>
+          <button type="button" class="btn-clear" id="clear-history-btn" aria-label="Clear scan history">Clear</button>
+        </div>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="empty-state">No scans yet. Browse Instacart, Whole Foods, or Amazon Fresh to see P-Ratios.</div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="popup-section popup-actions">
+      <button type="button" class="popup-open-full" id="open-full-btn">Open full dashboard (more space)</button>
+      <a href="#" class="btn-primary" id="settings-btn" aria-label="Open P-Ratio settings">Settings</a>
+      <button type="button" class="btn-ghost" id="export-btn">Export CSV</button>
+    </section>
+  </div>
+</body>
+</html>

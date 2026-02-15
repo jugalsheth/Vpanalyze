@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P-Ratio Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options/options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <div class="options-brand">
+        <span class="options-logo" aria-hidden="true">P</span>
+        <div>
+          <h1>P-Ratio</h1>
+          <p class="options-tagline">Vegetarian Protein Analyzer · Your settings</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- P-Ratio definition hero — welcoming, Netflix-style -->
+    <section class="options-hero" aria-label="What is P-Ratio?">
+      <div class="options-hero-inner">
+        <span class="options-hero-icon" aria-hidden="true">💪</span>
+        <h2 class="options-hero-title">What is P-Ratio?</h2>
+        <p class="options-hero-summary"><strong>P-Ratio</strong> is your protein efficiency score: how much protein you get per 100 calories, shown as a % of a 20g-per-100-kcal benchmark.</p>
+        <p class="options-hero-detail">Higher % = more protein per calorie—great for staying full and hitting goals. Perfect for maximizing vegetarian protein from plants and dairy.</p>
+      </div>
+    </section>
+
+    <div id="onboarding-weight-nudge" class="onboarding-nudge" style="display: none;">
+      <span>✨ Set your weight below for personalized &quot;Burn it&quot; estimates (run, weights, bike).</span>
+      <button type="button" id="onboarding-weight-dismiss" class="onboarding-nudge-dismiss">Got it</button>
+    </div>
+
+    <main class="options-main">
+      <!-- General Settings -->
+      <section class="options-section">
+        <h2 class="options-section-title"><span class="options-section-dot"></span>General</h2>
+        <div class="setting-item">
+          <label class="toggle-label">
+            <input type="checkbox" id="auto-scan" class="toggle-input">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Enable automatic scanning</span>
+          </label>
+          <p class="setting-description">Scan products automatically on supported sites</p>
+        </div>
+        <div class="setting-item">
+          <label class="toggle-label">
+            <input type="checkbox" id="animations" class="toggle-input">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Enable animations</span>
+          </label>
+          <p class="setting-description">Smooth badges and tooltips</p>
+        </div>
+        <div class="setting-item setting-item-row">
+          <label class="setting-label" for="theme">Theme</label>
+          <select id="theme" class="setting-select" aria-label="Panel and popup theme">
+            <option value="auto">Auto (System)</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="setting-item setting-item-row">
+          <label class="setting-label" for="weight-kg">Your weight (kg)</label>
+          <input type="number" id="weight-kg" class="setting-input" min="30" max="200" step="1" placeholder="70">
+        </div>
+        <p class="setting-description setting-description-standalone">Used for Burn it estimates (run / weights). Default 70 kg if blank.</p>
+        <div class="setting-item setting-item-row">
+          <label class="setting-label" for="protein-goal">Daily protein goal (g)</label>
+          <input type="number" id="protein-goal" class="setting-input" min="0" max="500" step="5" placeholder="e.g. 100">
+        </div>
+        <p class="setting-description setting-description-standalone">Popup shows &quot;X g to go&quot; and % of goal. Leave blank to hide.</p>
+      </section>
+
+      <!-- P-Ratio Thresholds -->
+      <section class="options-section">
+        <h2 class="options-section-title"><span class="options-section-dot"></span>P-Ratio grades</h2>
+        <p class="section-description">Set the minimum % for each grade</p>
+        <div class="thresholds-grid">
+          <div class="threshold-item">
+            <span class="threshold-dot threshold-dot-elite"></span>
+            <label class="threshold-label">Elite</label>
+            <input type="number" id="threshold-elite" class="threshold-input" min="0" max="100" step="1">
+            <span class="threshold-unit">%+</span>
+          </div>
+          <div class="threshold-item">
+            <span class="threshold-dot threshold-dot-good"></span>
+            <label class="threshold-label">Good</label>
+            <input type="number" id="threshold-good" class="threshold-input" min="0" max="100" step="1">
+            <span class="threshold-unit">%+</span>
+          </div>
+          <div class="threshold-item">
+            <span class="threshold-dot threshold-dot-average"></span>
+            <label class="threshold-label">Average</label>
+            <input type="number" id="threshold-average" class="threshold-input" min="0" max="100" step="1">
+            <span class="threshold-unit">%+</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site Settings -->
+      <section class="options-section">
+        <h2 class="options-section-title"><span class="options-section-dot"></span>Sites to scan</h2>
+        <p class="section-description">Where P-Ratio runs automatically</p>
+        <div class="site-settings">
+          <label class="toggle-label">
+            <input type="checkbox" id="site-wholefoods" class="toggle-input">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Whole Foods Market</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="site-instantcart" class="toggle-input">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Instacart</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="site-myfitnesspal" class="toggle-input">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">MyFitnessPal</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="site-amazon" class="toggle-input">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Amazon Fresh</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Meat Keywords -->
+      <section class="options-section">
+        <h2 class="options-section-title"><span class="options-section-dot"></span>Non-vegetarian keywords</h2>
+        <p class="section-description">Custom keywords to flag non-veg products</p>
+        <div class="keywords-input">
+          <textarea id="meat-keywords" class="keywords-textarea" placeholder="e.g. chicken, beef, pork"></textarea>
+          <button type="button" class="btn-primary" id="save-keywords">Save keywords</button>
+        </div>
+      </section>
+
+      <!-- Data Management -->
+      <section class="options-section options-section-full">
+        <h2 class="options-section-title"><span class="options-section-dot"></span>Data</h2>
+        <div class="data-actions">
+          <button type="button" class="btn-secondary" id="export-data">Export history (CSV)</button>
+          <button type="button" class="btn-danger" id="clear-data">Clear all data</button>
+        </div>
+      </section>
+
+      <div class="options-footer">
+        <div class="options-footer-actions">
+          <button type="button" class="btn-save" id="save-settings">Save settings</button>
+          <span class="save-status" id="save-status"></span>
+        </div>
+        <p class="options-footer-note">Your data stays on your device. We don’t collect anything.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

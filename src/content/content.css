@@ -1,0 +1,444 @@
+/* P-Ratio Extension Content Script Styles */
+
+/* Compact Badge Styles - High Impact, Actionable */
+.p-ratio-badge-compact {
+  user-select: none;
+  white-space: nowrap;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 8px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  min-width: fit-content;
+  will-change: transform, opacity;
+  isolation: isolate; /* Create new stacking context */
+}
+
+.p-ratio-badge-compact .p-ratio-badge-icon {
+  font-size: 14px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.p-ratio-badge-compact .p-ratio-badge-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  letter-spacing: -0.3px;
+}
+
+.p-ratio-badge-compact .p-ratio-badge-protein {
+  font-size: 11px;
+  opacity: 0.9;
+  font-weight: 600;
+  padding-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Hover state - expand slightly */
+.p-ratio-badge-compact:hover {
+  transform: translateY(-2px) scale(1.08) !important;
+}
+
+/* Active/clicked state */
+.p-ratio-badge-compact:active {
+  transform: translateY(0) scale(1.02) !important;
+}
+
+/* Legacy badge support */
+.p-ratio-badge {
+  user-select: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.p-ratio-badge-grade {
+  font-size: 10px;
+  opacity: 0.95;
+}
+
+/* Tooltip Styles */
+.p-ratio-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.p-ratio-tooltip-score {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.p-ratio-tooltip-grade {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.p-ratio-tooltip-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.p-ratio-tooltip-body {
+  margin-bottom: 12px;
+}
+
+.p-ratio-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.p-ratio-tooltip-row span {
+  color: #6b7280;
+}
+
+.p-ratio-tooltip-row strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+.p-ratio-tooltip-footer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.p-ratio-tooltip-button {
+  width: 100%;
+  padding: 8px 16px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: inherit;
+}
+
+.p-ratio-tooltip-button:hover {
+  background-color: #059669;
+}
+
+.p-ratio-tooltip-button:active {
+  transform: scale(0.98);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .p-ratio-tooltip {
+    background-color: rgba(31, 41, 55, 0.98) !important;
+    color: #f9fafb !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .p-ratio-tooltip-row span {
+    color: #9ca3af !important;
+  }
+
+  .p-ratio-tooltip-row strong {
+    color: #f9fafb !important;
+  }
+
+  .p-ratio-tooltip-header,
+  .p-ratio-tooltip-footer {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+}
+
+/* Burn It panel (expandable badge) */
+.p-ratio-burn-it-view .p-ratio-burn-calories {
+  text-align: center;
+  padding: 12px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border-radius: 12px;
+  border: 1px solid #a7f3d0;
+  margin-bottom: 12px;
+}
+.p-ratio-burn-it-view .p-ratio-burn-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #047857;
+  font-variant-numeric: tabular-nums;
+}
+.p-ratio-burn-it-view .p-ratio-burn-unit {
+  font-size: 14px;
+  font-weight: 600;
+  color: #059669;
+  margin-left: 4px;
+}
+.p-ratio-burn-it-view .p-ratio-burn-label {
+  display: block;
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+.p-ratio-burn-it-view .p-ratio-burn-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.p-ratio-burn-it-view .p-ratio-burn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+.p-ratio-burn-it-view .p-ratio-burn-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+.p-ratio-burn-it-view .p-ratio-burn-per100 {
+  font-size: 12px;
+  color: #047857;
+  font-weight: 600;
+  padding: 6px 0;
+  border-bottom: 1px solid #d1fae5;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-goal {
+  font-size: 11px;
+  color: #059669;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-vs-yesterday {
+  font-size: 11px;
+  color: #6b7280;
+  padding: 6px 0;
+  font-style: italic;
+}
+
+/* Dark theme for Burn it panel */
+.p-ratio-burn-it-view--dark .p-ratio-expanded-header strong,
+.p-ratio-burn-it-view--dark .p-ratio-burn-per100,
+.p-ratio-burn-it-view--dark .p-ratio-burn-goal,
+.p-ratio-burn-it-view--dark .p-ratio-burn-servings-label,
+.p-ratio-burn-it-view--dark .p-ratio-burn-label,
+.p-ratio-burn-it-view--dark .p-ratio-burn-desc {
+  color: #f3f4f6;
+}
+.p-ratio-burn-it-view--dark .p-ratio-burn-vs-yesterday,
+.p-ratio-burn-it-view--dark .p-ratio-burn-subtitle,
+.p-ratio-burn-it-view--dark .p-ratio-burn-disclaimer {
+  color: #9ca3af;
+}
+.p-ratio-burn-it-view--dark .p-ratio-burn-value { color: #6ee7b7; }
+.p-ratio-burn-it-view--dark .p-ratio-burn-unit { color: #34d399; }
+.p-ratio-burn-it-view--dark .p-ratio-burn-row {
+  background: #374151;
+  color: #e5e7eb;
+}
+.p-ratio-burn-it-view--dark .p-ratio-burn-calories {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+  border-color: #047857;
+}
+.p-ratio-burn-it-view--dark .p-ratio-servings-btn {
+  background: #374151;
+  border-color: #4b5563;
+  color: #e5e7eb;
+}
+.p-ratio-burn-it-view--dark .p-ratio-servings-btn.active {
+  background: #059669;
+  border-color: #059669;
+  color: #fff;
+}
+.p-ratio-burn-it-view--dark .p-ratio-burn-copy {
+  background: #374151;
+  border-color: #4b5563;
+  color: #e5e7eb;
+}
+.p-ratio-burn-it-view--dark .p-ratio-burn-copy:hover {
+  background: #4b5563;
+}
+.p-ratio-burn-it-view--dark .p-ratio-expand-close {
+  color: #9ca3af;
+}
+.p-ratio-burn-it-view--dark .p-ratio-expand-close:hover {
+  background: #374151;
+  color: #f3f4f6;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-ingredients-note {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-subtitle {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-disclaimer {
+  margin-top: 8px;
+  font-size: 10px;
+  color: #9ca3af;
+  text-align: center;
+  font-style: italic;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-copy {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-copy:hover {
+  background: #e5e7eb;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-servings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.p-ratio-burn-it-view .p-ratio-burn-servings-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.p-ratio-burn-it-view .p-ratio-servings-btn {
+  padding: 4px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.p-ratio-burn-it-view .p-ratio-servings-btn:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.p-ratio-burn-it-view .p-ratio-servings-btn.active {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+
+/* Tooltip Burn It block */
+.p-ratio-tooltip-burn-it {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border-radius: 8px;
+  border: 1px solid #a7f3d0;
+}
+.p-ratio-tooltip-burn-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #047857;
+  margin-bottom: 8px;
+}
+.p-ratio-tooltip-burn-row {
+  font-size: 12px;
+  color: #065f46;
+  margin-bottom: 4px;
+}
+.p-ratio-tooltip-burn-icon {
+  margin-right: 6px;
+}
+.p-ratio-tooltip-burn-sub {
+  font-size: 10px;
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+.p-ratio-tooltip-burn-disclaimer {
+  font-size: 10px;
+  color: #9ca3af;
+  font-style: italic;
+  margin-top: 6px;
+}
+
+/* Expandable Badge Styles (Dynamic Island) */
+.p-ratio-expandable-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+}
+
+.p-ratio-expanded-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.p-ratio-expanded-header strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.p-ratio-expand-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.p-ratio-expand-close:hover {
+  background: #f3f4f6;
+}
+
+.p-ratio-expanded-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .p-ratio-badge,
+  .p-ratio-tooltip,
+  .p-ratio-expandable-badge {
+    transition: none !important;
+  }
+}
